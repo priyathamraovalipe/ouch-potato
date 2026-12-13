@@ -68,6 +68,7 @@ svg{width:100%;max-width:20rem;display:block;margin:auto}[data-n]{cursor:pointer
 <button id="save">Save session</button>
 <div id="log" class="box"></div>
 <p><small>Exercise choices are loosely based on common programmes such as the <a href="https://www.orthoinfo.org/recovery/rotator-cuff-and-shoulder-conditioning-program" style="color:inherit">AAOS shoulder conditioning programme</a>. Doses and traffic-light limits are draft starting points and have not been clinically reviewed.</small></p>
+<p>Comments or feedback? Email <a href="mailto:priyathamvalipe10@gmail.com" style="color:var(--go)">priyathamvalipe10@gmail.com</a></p>
 </main><script>
 const $=i=>document.getElementById(i);
 const P={delt:['Deltoid','The outer muscle that lifts your arm.'],cuff:['Rotator cuff','Four muscles and their tendons that keep the ball centred in the socket.'],biceps:['Biceps and its tendon','Bends the elbow, turns the forearm and helps at the front of the shoulder.'],joint:['Ligaments and labrum','Tissues that hold the joint stable. You support them by training the muscles around it.'],blade:['Shoulder blade muscles','The base your arm moves from.']};
@@ -100,7 +101,7 @@ if(part)$('info').textContent=P[part][0]+': '+P[part][1];
 $('clear').hidden=!(sit>1);
 const flag=[...$('flags').querySelectorAll('input')].some(c=>c.checked);
 $('none').setAttribute('aria-pressed',safe&&!flag);
-if(flag){$('plan').innerHTML='<div class="box warn">Don’t exercise this shoulder yet. Get it seen by a doctor or physio today. For chest pain or breathlessness, call 112 now. After a serious fall, a deformity, a hot joint with fever or new numbness, go to urgent care.</div>';return}
+if(flag){$('plan').innerHTML='<div class="box warn">Don’t exercise this shoulder yet. Get it seen by a doctor or physio today. For chest pain or breathlessness, call your local emergency number now. After a serious fall, a deformity, a hot joint with fever or new numbness, go to urgent care.</div>';return}
 if(sit===null||!safe){$('plan').innerHTML='<div class="box">Choose your situation and finish the safety check to see your plan.</div>';return}
 const gentle=sit>1&&!$('ok').checked;
 let list=E.filter(e=>gentle?e[5]===0:true);
