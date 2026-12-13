@@ -1,6 +1,6 @@
 # Ouch Potato
 
-A little corner of the internet for good ideas, odd projects, and things worth sharing.
+A simple viewer to help you warm up and build strength
 
 ## Website
 
