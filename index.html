@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0e6">
+  <meta name="description" content="A little corner of the internet for Ouch Potato.">
+  <title>Ouch Potato</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #29231f;
+      --paper: #f6f0e6;
+      --accent: #e85d3f;
+      --green: #51745b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+    }
+    main {
+      width: min(100%, 760px);
+      padding: clamp(2rem, 8vw, 5rem);
+      border: 2px solid var(--ink);
+      border-radius: 2rem;
+      background: #fffaf1;
+      box-shadow: 12px 12px 0 var(--ink);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: .5rem .85rem;
+      border: 1px solid var(--green);
+      border-radius: 999px;
+      color: var(--green);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 1.4rem 0 .75rem;
+      font-size: clamp(3.5rem, 13vw, 7rem);
+      letter-spacing: -.08em;
+      line-height: .9;
+    }
+    h1 span { color: var(--accent); }
+    p {
+      max-width: 34rem;
+      margin: 1.25rem auto 0;
+      font-size: clamp(1.05rem, 2.8vw, 1.3rem);
+      line-height: 1.65;
+    }
+    .potato { margin-top: 2rem; font-size: 3rem; }
+    footer { margin-top: 2rem; color: #71685f; font-size: .9rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      .potato { animation: bob 2.5s ease-in-out infinite; }
+      @keyframes bob { 50% { transform: translateY(-7px) rotate(-5deg); } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">A little corner of the internet</span>
+    <h1>Ouch <span>Potato.</span></h1>
+    <p>Good ideas, odd projects, and other things worth sharing. Pull up a chair — you're in the right place.</p>
+    <div class="potato" role="img" aria-label="Potato">🥔</div>
+    <footer>Made with a little bit of spud and a lot of heart.</footer>
+  </main>
+</body>
+</html>
