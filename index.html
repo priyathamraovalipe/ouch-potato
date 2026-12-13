@@ -41,17 +41,7 @@ svg{width:100%;max-width:20rem;display:block;margin:auto}[data-n]{cursor:pointer
 <path data-n="Biceps" data-p="biceps" d="M86 145Q114 175 96 255L84 262Q64 190 86 145Z"/>
 <path data-n="Deltoid" data-p="delt" d="M150 52Q95 38 60 60Q28 95 50 140L80 182Q92 130 112 105Q140 80 150 52Z"/>
 </g></svg>
-<div id="parts"></div><div class="box" id="info">Choose a part to filter exercises for that area, or leave on All parts.</div>
-
-<h2>What’s your situation?</h2>
-<div id="sit"></div>
-
-<div id="clear" hidden><label><input type="checkbox" id="ok"> A doctor or physio has cleared me to start strengthening this shoulder</label></div>
-
-<h2>Safety check</h2>
-<p><small>Tick anything that is true now.</small></p>
-<div id="flags"></div>
-<button id="none">None of these are true</button>
+<div id="parts"></div><div class="box" id="info">Tap a part above or on the shoulder drawing to see exercises for that area.</div>
 
 <h2>Your plan</h2>
 <div id="v3d" role="dialog" aria-modal="true" aria-labelledby="vn" hidden><div id="sh">
@@ -86,8 +76,6 @@ const E=[
 ['Side raise to shoulder height','Thumbs up, arms slightly forward, lift no higher than the shoulders.','2 × 10, light',['delt'],'s',1],
 ['Slow biceps curl','Lift for 2 seconds, lower for 3.','2 × 10, light',['biceps'],'s',1]];
 window.EX=E;
-const S=['Healthy, want to protect it','Pain or stiffness, no diagnosis','Diagnosed rotator cuff problem','Diagnosed biceps tendon problem'];
-const F=['I recently felt a pop, or had a fall or blow','I suddenly can’t lift the arm or it feels very weak','It looks deformed, badly bruised or swollen','I have numbness or tingling in the arm','Pain is severe, or wakes me and is getting worse','I have fever, or the joint is hot and red','I have chest pain or breathlessness with this pain','The shoulder has slipped out or feels like it might','I had shoulder surgery in the past few months','Pain shoots down from my neck'];
 const T='M50 26V62L42 92M50 62L58 92M42 32H58',L='M50 26V62L44 92M50 62L56 92',B='M64 36L36 52L34 92M36 52L46 92M64 37L80 56',H=h=>'<circle cx="'+h[0]+'" cy="'+h[1]+'" r="7"/>';
 const YT={'Shoulder blade squeezes':{id:'ouRhQE2iOI8',start:14,end:20,by:'Ask Doctor Jo'},'Pendulum':{id:'wD3jQJ-dGnY',start:40,end:89},'Arm circles':{id:'140RTNMciH8',start:2,end:20},'Wall slides':{id:'i_0zLUcE-zk',start:0},'Band row':{id:'JP2xq33lNF0',start:0},'Band external rotation':{id:'ybNV36DoRfY',start:0,end:20},'Band internal rotation':{id:'ZXncuZKonas',start:0},'Side-lying external rotation':{id:'2E4oVeixUXc',start:0},'Wall push-up plus':{id:'mtcB5oZXYgQ',start:0},'Slow biceps curl':{id:'CXwk1L9mdVc',start:5,end:37},'Side raise to shoulder height':{id:'kEYqoIDP460',start:15,end:40}};
 const ts=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -97,7 +85,7 @@ function toggleYt(b){const n=b.dataset.yt,v=YT[n],box=b.nextElementSibling,open=
 const fig=n=>{const v=YT[n];if(!v)return'<button data-ex="'+n+'" onclick="show3d(this.dataset.ex)">▶ Show in 3D</button><br>';return'<div style="margin:.25rem 0"><button type="button" data-yt="'+n+'" aria-expanded="false" onclick="toggleYt(this)">▶ Watch video'+ytLbl(v)+'</button><div class="ytbox" hidden></div></div>'};
 const N=['Bones','Ligaments','Tendons','Muscles'];
 function layer(i,on){$('l'+i).style.display=on?'':'none';$('layers').children[i].setAttribute('aria-pressed',on)}
-let sit=null,part=null,safe=false,log=[];
+let part=null,log=[];
 try{log=JSON.parse(localStorage.getItem('shlog'))||[]}catch(e){}
 const today=()=>new Date().toDateString();
 let done=new Set();
@@ -107,35 +95,18 @@ function updateProg(){const el=$('prog');if(!el)return;const bs=[...$('plan').qu
 function toggleDone(b){const n=b.dataset.done,box=b.closest('.box'),on=!done.has(n);if(on)done.add(n);else done.delete(n);saveDone();box.classList.toggle('done',on);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Done':'Mark done';if(on){const yb=box.querySelector('[data-yt]');if(yb&&yb.getAttribute('aria-expanded')==='true')toggleYt(yb)}updateProg()}
 function resetDone(){done.clear();saveDone();render()}
 function render(){
-document.querySelectorAll('[data-p]').forEach(e=>{const on=(e.dataset.p||null)===part;e.classList.toggle('sel',on);if(e.tagName==='BUTTON')e.setAttribute('aria-pressed',on)});
-if(part)$('info').textContent=P[part][0]+': '+P[part][1];
-[...$('sit').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===sit));
-$('clear').hidden=!(sit>1);
-const flag=[...$('flags').querySelectorAll('input')].some(c=>c.checked);
-$('none').setAttribute('aria-pressed',safe&&!flag);
-if(flag){$('plan').innerHTML='<div class="box warn">Don’t exercise this shoulder yet. Get it seen by a doctor or physio today. For chest pain or breathlessness, call your local emergency number now. After a serious fall, a deformity, a hot joint with fever or new numbness, go to urgent care.</div>';return}
-if(sit===null||!safe){$('plan').innerHTML='<div class="box">Choose your situation and finish the safety check to see your plan.</div>';return}
-const gentle=sit>1&&!$('ok').checked;
-let list=E.filter(e=>gentle?e[5]===0:true);
-if(sit===1)list=list.filter(e=>!['Side raise to shoulder height','Slow biceps curl','Wall push-up plus'].includes(e[0]));
-if(sit===2)list=list.filter(e=>e[0]!=='Side raise to shoulder height');
-if(sit===3&&!gentle)list=list.map(e=>e[0]==='Slow biceps curl'?[e[0],e[1],'Only if your physio has approved curls. Start very light.',e[3],e[4],e[5]]:e);
-if(part)list=list.filter(e=>e[3].includes(part));
-const note=gentle?'Gentle movements only until you are cleared. After surgery or a recent tear, check even these with your clinician first.':sit===1?'A cautious plan. If pain lasts more than two weeks or gets worse, see a physio.':'Start light. Train strength 2 to 3 days a week with rest between.';
-if(!list.length){$('plan').innerHTML='<p>'+note+'</p><div class="box">No exercises in this stage target <b>'+P[part][0]+'</b>. Choose <b>All parts</b> or another shoulder area to see your safe movements.</div>';return}
+document.querySelectorAll('[data-p]').forEach(e=>{const on=e.dataset.p===part;e.classList.toggle('sel',on);if(e.tagName==='BUTTON')e.setAttribute('aria-pressed',on)});
+if(!part){$('plan').innerHTML='<div class="box">Choose a shoulder area above (or tap on the drawing) to see exercises and videos for that area.</div>';return}
+$('info').textContent=P[part][0]+': '+P[part][1];
+const list=E.filter(e=>e[3].includes(part));
 const sec=(t,k)=>{const l=list.filter(e=>e[4]===k);return l.length?'<h3>'+t+'</h3>'+l.map(e=>{const ok=done.has(e[0]);return'<div class="box'+(ok?' done':'')+'"><div class="exhead"><b>'+e[0]+'</b><button type="button" class="donebtn" data-done="'+e[0]+'" aria-pressed="'+ok+'" onclick="toggleDone(this)">'+(ok?'✓ Done':'Mark done')+'</button></div>'+fig(e[0])+e[1]+'<br><small>'+e[2]+'</small></div>'}).join(''):''};
-$('plan').innerHTML='<p>'+note+' Stop if you feel sharp or rising pain.</p><div id="prog"><span></span><button type="button" onclick="resetDone()" hidden>Reset checkmarks</button></div>'+sec('Warm up','w')+sec('Strengthen','s');
+$('plan').innerHTML='<p>Start light and stop if you feel sharp or rising pain.</p><div id="prog"><span></span><button type="button" onclick="resetDone()" hidden>Reset checkmarks</button></div>'+sec('Warm up','w')+sec('Strengthen','s');
 updateProg()}
 function showLog(){$('log').innerHTML=log.length?log.slice(-5).reverse().map(x=>'<div>'+x+'</div>').join(''):'No sessions saved yet. Saved sessions stay in this browser.'}
-$('parts').innerHTML='<button data-p="">All parts</button>'+Object.keys(P).map(k=>'<button data-p="'+k+'">'+P[k][0]+'</button>').join('');
-document.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{part=e.dataset.p||null;render();if(!part)$('info').textContent='Showing exercises for all shoulder parts. Tap a part above or on the drawing to filter.';else if(e.dataset.n)$('info').textContent=e.dataset.n+'. Part of: '+P[part][0]+'. '+P[part][1]});
+$('parts').innerHTML=Object.keys(P).map(k=>'<button data-p="'+k+'">'+P[k][0]+'</button>').join('');
+document.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{part=e.dataset.p;render();if(e.dataset.n)$('info').textContent=e.dataset.n+'. Part of: '+P[part][0]+'. '+P[part][1]});
 N.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>layer(i,b.getAttribute('aria-pressed')!=='true');$('layers').append(b);layer(i,true)});
 $('depth').oninput=e=>N.forEach((n,i)=>layer(i,i<+e.target.value));
-S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{sit=i;$('ok').checked=false;render()};$('sit').append(b)});
-$('flags').innerHTML=F.map(f=>'<label><input type="checkbox"> '+f+'</label>').join('');
-$('flags').onchange=()=>{safe=false;render()};
-$('none').onclick=()=>{$('flags').querySelectorAll('input').forEach(c=>c.checked=false);safe=true;render()};
-$('ok').onchange=render;
 for(let i=0;i<=10;i++)$('pain').add(new Option(i,i));
 $('save').onclick=()=>{const p=+$('pain').value,s=$('stiff').checked;const r=p>=5?'🔴 Back off and get advice':p>=3||s?'🟡 Hold: same or lighter next time':'🟢 Progress: add a few reps';log.push(new Date().toLocaleDateString()+', pain '+p+': '+r);try{localStorage.setItem('shlog',JSON.stringify(log))}catch(e){}showLog()};
 render();showLog();
