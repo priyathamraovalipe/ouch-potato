@@ -10,7 +10,7 @@ main{max-width:42rem;margin:auto;padding:1rem}h1{font-size:2rem;margin:.5rem 0}h
 button,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:.6rem;padding:.55rem .8rem;margin:0 .3rem .4rem 0;cursor:pointer}
 button[aria-pressed=true]{background:var(--go);color:var(--on);border-color:var(--go)}
 :focus-visible{outline:3px solid var(--hi)}
-svg{width:100%;max-width:20rem;display:block;margin:auto}[data-n]{cursor:pointer}[data-n].sel{filter:drop-shadow(0 0 5px var(--hi)) drop-shadow(0 0 2px var(--hi))}input[type=range]{width:100%}.fig{width:9rem;margin:.4rem 0;fill:none;stroke:var(--mute);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fig polyline{stroke:var(--go);stroke-width:5}
+svg{width:100%;max-width:34rem;display:block;margin:auto}[data-n]{cursor:pointer}[data-n].sel{filter:drop-shadow(0 0 5px var(--hi)) drop-shadow(0 0 2px var(--hi))}input[type=range]{width:100%}.fig{width:9rem;margin:.4rem 0;fill:none;stroke:var(--mute);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fig polyline{stroke:var(--go);stroke-width:5}
 .box{background:var(--card);border-radius:.8rem;padding:.8rem 1rem;margin:.5rem 0}
 .hit{border:2px solid var(--hi)}label{display:block;margin:.35rem 0}.warn{color:var(--red);font-weight:600}small{color:var(--mute)}
 #v3d:not([hidden]){position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}#sh{background:#fff;width:100%;max-width:42rem;margin:auto auto 0;max-height:94vh;overflow:auto;overscroll-behavior:contain;border-radius:1rem 1rem 0 0;padding:.6rem .8rem calc(.8rem + env(safe-area-inset-bottom,0px))}.row{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.row button{margin:.2rem 0;min-height:44px}#how{margin:.5rem 0}body.open{overflow:hidden}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Inter:wght@400;600&display=swap">
@@ -20,10 +20,11 @@ svg{width:100%;max-width:20rem;display:block;margin:auto}[data-n]{cursor:pointer
 <p>Warm up and strengthen with care. This is a draft for you and your physio to check, not a diagnosis.</p>
 
 <h2>Explore the shoulder</h2>
-<p><small>Right shoulder from the front, a simplified drawing. Slide to add layers, or switch each on and off. Tap a structure.</small></p>
+<p><small>Both shoulders from the front, a simplified drawing. Slide to add layers, or switch each on and off. Tap any structure on either side.</small></p>
 <input type="range" id="depth" min="1" max="4" value="4" aria-label="Layers from bones to muscles"><div id="layers"></div>
-<svg viewBox="0 0 260 280" role="img" aria-label="Layered shoulder drawing">
+<svg viewBox="0 0 520 280" role="img" aria-label="Layered bilateral shoulder drawing">
 <g id="l0" fill="#e3d6b4" stroke="#8a7a55">
+<path class="mid" d="M250 42H270L267 232H253Z"/>
 <g fill="none" stroke="#cdbd94" stroke-width="7"><path d="M255 75Q170 75 165 110Q185 135 255 115"/><path d="M255 130Q155 125 150 165Q175 195 255 170"/><path d="M255 185Q160 180 158 220Q185 250 255 225"/></g>
 <path data-n="Shoulder blade (scapula)" data-p="blade" d="M108 72L188 82L176 185L124 126Z"/>
 <path data-n="Acromion" data-p="blade" d="M58 62Q80 42 112 52L108 66Q82 58 64 74Z"/>
@@ -40,7 +41,7 @@ svg{width:100%;max-width:20rem;display:block;margin:auto}[data-n]{cursor:pointer
 <path data-n="Pectoralis minor" data-p="blade" d="M122 80L230 160L195 205Z"/>
 <path data-n="Biceps" data-p="biceps" d="M86 145Q114 175 96 255L84 262Q64 190 86 145Z"/>
 <path data-n="Deltoid" data-p="delt" d="M150 52Q95 38 60 60Q28 95 50 140L80 182Q92 130 112 105Q140 80 150 52Z"/>
-</g></svg>
+</g><g fill="var(--mute)" font-size="13" font-weight="600"><text x="12" y="268">R</text><text x="498" y="268">L</text></g></svg>
 <div id="parts"></div><div class="box" id="info">Tap a part above or on the shoulder drawing to see exercises for that area.</div>
 
 <h2>Your plan</h2>
@@ -103,6 +104,7 @@ const sec=(t,k)=>{const l=list.filter(e=>e[4]===k);return l.length?'<h3>'+t+'</h
 $('plan').innerHTML='<p>Start light and stop if you feel sharp or rising pain.</p><div id="prog"><span></span><button type="button" onclick="resetDone()" hidden>Reset checkmarks</button></div>'+sec('Warm up','w')+sec('Strengthen','s');
 updateProg()}
 function showLog(){$('log').innerHTML=log.length?log.slice(-5).reverse().map(x=>'<div>'+x+'</div>').join(''):'No sessions saved yet. Saved sessions stay in this browser.'}
+['l0','l1','l2','l3'].forEach(id=>{const g=$(id),c=g.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('.mid').forEach(x=>x.remove());c.setAttribute('transform','translate(520,0) scale(-1,1)');g.append(c)});
 $('parts').innerHTML=Object.keys(P).map(k=>'<button data-p="'+k+'">'+P[k][0]+'</button>').join('');
 document.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{part=e.dataset.p;render();if(e.dataset.n)$('info').textContent=e.dataset.n+'. Part of: '+P[part][0]+'. '+P[part][1]});
 N.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>layer(i,b.getAttribute('aria-pressed')!=='true');$('layers').append(b);layer(i,true)});
